@@ -1,7 +1,7 @@
 # EU Freight Rate Risk Monitor
 Air vs road freight rate risk, quantified for procurement decisions.
 
-Air rates run about 1.6x road's volatility inside a 6.7% annual band with a hard Q2 peak.
+Air rates run about 1.6x road's volatility inside a 7.0% annual band with a hard Q2 peak.
 Built on open Eurostat and INSEE data, six EU markets, every chart backed by a statistical
 test. The result is a set of contracting rules: fix, tender or ride spot.
 
@@ -18,11 +18,11 @@ differently. Index-link or shorten air agreements and tender them into the Q4-Q1
 Hold road on longer fixed terms. Budget air as a band, not a point.
 
 ## The evidence (three numbers)
-1. Air rate volatility is about 1.63x road's (CV 0.155 vs 0.095) on six EU markets,
+1. Air rate volatility is about 1.63x road's (CV 0.154 vs 0.094) on six EU markets,
    2003 to 2024. The variance gap is statistically significant (Levene p below 1e-14) and
    survives removing the pandemic years: ratio 1.35 excluding 2020-2022, 1.41 pre-COVID.
-2. In a typical year air moves inside a 6.7% band, road 2.8%. On 10 million euro of air
-   spend the band is about 670,000 euro of rate movement a buyer plans for or explains later.
+2. In a typical year air moves inside a 7.0% band, road 2.6%. On 10 million euro of air
+   spend the band is about 703,000 euro of rate movement a buyer plans for or explains later.
 3. Air peaks in Q2, climbing about 3.2% into the spring quarter. Backtested across 85
    market-years: locking air at trough-season levels beat peak-season locks in 75% of
    years, average edge 1.8%, Germany 8 of 9 years. Out of sample, the Q2 climb repeated
@@ -35,14 +35,15 @@ series). Segment by market, validate per lane, then contract.
 ![CV by market](figures/fig4_cv_ranking.png)
 
 ## The monitor
-A five-tab Power BI Rate Risk Monitor: Overview with a plain-language verdict, Volatility,
-Seasonality, Budget Band with a live euro-exposure what-if, Context and limits.
+A nine-sheet Power BI Rate Risk Monitor: a plain-language verdict, market ranking,
+history, tender timing, a cost sheet with a live spend what-if, a shock register,
+per-market drill-through, method and actions. The delivered file:
+[dashboard/Rate_Risk_Story.pbix](dashboard/Rate_Risk_Story.pbix).
 
 Live interactive monitor: https://khareparag.github.io/freight-rate-risk-monitor/
-See [dashboard/Report_2_Dashboard.pdf](dashboard/Report_2_Dashboard.pdf) for the five
-Power BI pages, or the source of the interactive version in
-[dashboard/Report_2_Dashboard.html](dashboard/Report_2_Dashboard.html). A procurement team
-refreshes it each quarter from the public APIs.
+Earlier five-page cut: [dashboard/Report_2_Dashboard.pdf](dashboard/Report_2_Dashboard.pdf).
+Interactive source: [dashboard/Report_2_Dashboard.html](dashboard/Report_2_Dashboard.html).
+A procurement team refreshes it each quarter from the public APIs.
 
 Streaming extension: [freight-rate-stream](https://github.com/khareparag/freight-rate-stream)
 rebuilds this study as an event-driven pipeline: Kafka topics, rolling z-score scoring in
