@@ -18,8 +18,8 @@ differently. Index-link or shorten air agreements and tender them into the Q4-Q1
 Hold road on longer fixed terms. Budget air as a band, not a point.
 
 ## The evidence (three numbers)
-1. Air rate volatility is about 1.63x road's (CV 0.154 vs 0.094) on six EU markets,
-   2003 to 2024. The variance gap is statistically significant (Levene p below 1e-14) and
+1. Air rate volatility is about 1.6x road's (CV 0.154 vs 0.094) on six EU markets,
+   2005 to 2024. The monitor's CV ratio gauge reads 1.62. The variance gap is statistically significant (Levene p below 1e-14) and
    survives removing the pandemic years: ratio 1.35 excluding 2020-2022, 1.41 pre-COVID.
 2. In a typical year air moves inside a 7.0% band, road 2.6%. On 10 million euro of air
    spend the band is about 703,000 euro of rate movement a buyer plans for or explains later.
@@ -35,10 +35,13 @@ series). Segment by market, validate per lane, then contract.
 ![CV by market](figures/fig4_cv_ranking.png)
 
 ## The monitor
-A nine-sheet Power BI Rate Risk Monitor: a plain-language verdict, market ranking,
-history, tender timing, a cost sheet with a live spend what-if, a shock register,
-per-market drill-through, method and actions. The delivered file:
-[dashboard/Rate_Risk_Story.pbix](dashboard/Rate_Risk_Story.pbix).
+A ten-sheet Power BI Rate Risk Monitor: a plain-language verdict, market ranking,
+history, tender timing, a cost sheet, a shock register, per-market drill-through,
+method and actions.
+
+Open it live, no sign-in needed: https://app.powerbi.com/view?r=eyJrIjoiMjMxOTdkMjEtOTRiYi00MjJlLTgzNWQtNDQxNGQ4NDlmZDU5IiwidCI6IjYzNWM3N2Y5LTkxM2ItNDU5YS1hMmU5LWEzYTY3ZDFkNTIxMiJ9&pageName=ReportSectiond6382b440339abaec5beae51
+
+Power BI Desktop file: [dashboard/Rate_Risk_Story.pbix](dashboard/Rate_Risk_Story.pbix).
 
 Live interactive monitor: https://khareparag.github.io/freight-rate-risk-monitor/
 Earlier five-page cut: [dashboard/Report_2_Dashboard.pdf](dashboard/Report_2_Dashboard.pdf).
