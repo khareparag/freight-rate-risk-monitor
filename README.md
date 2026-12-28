@@ -1,9 +1,16 @@
 # EU Freight Rate Risk Monitor
+
+[![analysis](https://github.com/khareparag/freight-rate-risk-monitor/actions/workflows/analysis.yml/badge.svg?branch=main)](https://github.com/khareparag/freight-rate-risk-monitor/actions/workflows/analysis.yml)
+
 Air vs road freight rate risk, quantified for procurement decisions.
 
 Air rates run about 1.6x road's volatility inside a 7.0% annual band with a hard Q2 peak.
 Built on open Eurostat and INSEE data, six EU markets, every chart backed by a statistical
 test. The result is a set of contracting rules: fix, tender or ride spot.
+
+**Last refreshed: 28 December 2026.** Air data runs to 2026-Q3. Eurostat road data still ends
+in 2023-Q4 (France 2024-Q1), so the air versus road comparison window is unchanged.
+[Open the live monitor](https://khareparag.github.io/freight-rate-risk-monitor/).
 
 ## Who this is for
 - Freight category managers: when to tender and how wide to budget - dedicated edition: [freight-tender-timing](https://github.com/khareparag/freight-tender-timing).
@@ -26,11 +33,17 @@ Hold road on longer fixed terms. Budget air as a band, not a point.
 3. Air peaks in Q2, climbing about 3.2% into the spring quarter. Backtested across 85
    market-years: locking air at trough-season levels beat peak-season locks in 75% of
    years, average edge 1.8%, Germany 8 of 9 years. Out of sample, the Q2 climb repeated
-   in 10 of 12 market-years in 2024-2025.
+   in 10 of 12 market-years in 2024-2025, and in 5 of 6 markets in 2026 (France slipped 0.2%
+   on provisional data).
 
 The rule is not uniform, and this is the point. In Poland road is the volatile mode
 (CV 0.167 vs air 0.120). In France the timing rule fails (44% hit rate on a freight-only
 series). Segment by market, validate per lane, then contract.
+
+**Definitions.** The figures above use the population standard deviation for CV, and a band
+averaged per market first, incomplete years included. The unrounded CV ratio is 1.627.
+`results/results_6.json` also carries a second set: sample standard deviation (0.155 vs 0.095)
+and a band pooled over complete market-years (6.7% vs 2.8%). Both give the same conclusion.
 
 ![CV by market](figures/fig4_cv_ranking.png)
 
@@ -48,11 +61,18 @@ Presentation: [dashboard/Freight_Rate_Risk_Monitor_Presentation.pdf](dashboard/F
 Live interactive monitor: https://khareparag.github.io/freight-rate-risk-monitor/
 Earlier five-page cut: [dashboard/Report_2_Dashboard.pdf](dashboard/Report_2_Dashboard.pdf).
 Interactive source: [dashboard/Report_2_Dashboard.html](dashboard/Report_2_Dashboard.html).
-A procurement team refreshes it each quarter from the public APIs.
+The Power BI file, report and presentation were not rebuilt in the December 2026 refresh. That
+refresh covers the data, the results files and figure 14.
 
 Streaming extension: [freight-rate-stream](https://github.com/khareparag/freight-rate-stream)
 rebuilds this study as an event-driven pipeline: Kafka topics, rolling z-score scoring in
 motion, bi-directional HMAC-signed webhooks.
+
+## Related live benchmarks
+The same maintainer runs two separate live contract rate benchmarks. They are independent
+products with their own data, not part of this repo.
+- Air freight: https://air.rfq.ch/ - its [tender-timing page](https://air.rfq.ch/tender-timing) cites this study.
+- Road freight: https://road.rfq.ch/
 
 ## Method
 Two official producer price index series (Eurostat SPPI H51 air, H49.4 road), INSEE CPF
@@ -79,18 +99,27 @@ Sources and re-download steps: [data/DATA_SOURCES.md](data/DATA_SOURCES.md).
 
 ## Reproduce it
 ```
-pip install pandas scipy matplotlib
+pip install -r requirements.txt
 python code/analysis_fr.py        # six-state pipeline, writes results_6.json
-python code/analysis_upgrades.py  # backtest, robustness, out-of-sample (asserts baseline first)
+python code/analysis_upgrades.py  # backtest, robustness, out-of-sample (stops if the baseline differs)
+python code/check_results.py      # README figures and committed results still hold
 ```
-code/Report_1_Analysis.ipynb is the executed notebook version. results/ holds the
-machine-readable outputs every number above is checked against.
+The inputs are stored in data/, so this runs offline. To pull newer quarters first, run
+`python code/fetch_data.py`. GitHub Actions runs the same three scripts on every push.
 
-## Author
-Parag Khare. Twelve years in freight pricing, tendering and procurement, buyer and seller
-side, now with the analytics layer. Open to Category, Pricing and Procurement Manager
-roles in Frankfurt, Rhine-Main, Rhine-Neckar, EMEA remote and Switzerland.
+code/Report_1_Analysis.ipynb is the original executed notebook, kept as a record. Its input
+paths are local to the machine it ran on, so use the scripts to reproduce. results/ holds the
+machine-readable outputs.
 
-- LinkedIn: https://www.linkedin.com/in/khareparag/
-- CV: https://rfq.ch/
-- Email: pk@rfq.ch
+## Use, cite, contribute
+- **Who should use it:** freight buyers, pricing teams and analysts who need an open, tested
+  baseline for air and road rate risk in Europe.
+- **Cite it:** Khare, P. (2026). *EU Freight Rate Risk Monitor*.
+  https://github.com/khareparag/freight-rate-risk-monitor. Please also credit Eurostat and INSEE.
+- **Report a data issue or contribute:** open an
+  [issue](https://github.com/khareparag/freight-rate-risk-monitor/issues) or read
+  [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Licence:** code and documentation are MIT. The data under data/ stays subject to the
+  Eurostat and INSEE reuse terms, see [data/DATA_SOURCES.md](data/DATA_SOURCES.md).
+
+Maintained by Parag Khare: [LinkedIn](https://www.linkedin.com/in/khareparag/), [rfq.ch](https://rfq.ch/).
